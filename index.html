@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آسمانِ شاعری • Sky of Shayari</title>
+  <script src="https://tailwindcss.com"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    .font-urdu { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.6; }
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-sky-200 via-sky-100 to-white text-slate-800 py-12 px-4 sm:px-6 lg:px-8">
+
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <header class="text-center mb-12">
+      <h1 class="text-3xl sm:text-4xl font-light tracking-wide text-sky-950 mb-2">
+        <span class="font-urdu text-2xl sm:text-3xl ml-2">آسمانِ شاعری</span> • Sky of Shayari
+      </h1>
+      <p class="text-sm text-sky-700">
+        Hover over any Urdu word to reveal its English meaning
+      </p>
+    </header>
+
+    <!-- Shayari Cards Container -->
+    <div id="shayari-container" class="space-y-8"></div>
+  </div>
+
+  <script>
+    const shayariCollection = [
+      {
+        id: 1,
+        poet: "Mirza Ghalib",
+        lines: [
+          [
+            { urdu: "ہزاروں", meaning: "Thousands" },
+            { urdu: "خواہشیں", meaning: "Desires / Wishes" },
+            { urdu: "ایسی", meaning: "Such" },
+            { urdu: "کہ", meaning: "That" },
+            { urdu: "ہر", meaning: "Every" },
+            { urdu: "خواہش", meaning: "Desire" },
+            { urdu: "پہ", meaning: "On / At" },
+            { urdu: "دم", meaning: "Breath / Life" },
+            { urdu: "نکلے", meaning: "Leaves / Exits" },
+          ],
+          [
+            { urdu: "بہت", meaning: "Many / Very" },
+            { urdu: "نکلے", meaning: "Came out / Fulfilled" },
+            { urdu: "مرے", meaning: "My" },
+            { urdu: "ارمان", meaning: "Longings / Hopes" },
+            { urdu: "لیکن", meaning: "But" },
+            { urdu: "پھر", meaning: "Still / Yet" },
+            { urdu: "بھی", meaning: "Also / Even" },
+            { urdu: "کم", meaning: "Less / Few" },
+            { urdu: "نکلے", meaning: "Turned out to be" },
+          ],
+        ],
+        romanUrdu: [
+          "Hazaaron khwahishein aisi ke har khwahish pe dam nikle",
+          "Bahut nikle mere armaan lekin phir bhi kam nikle",
+        ],
+        englishTranslation:
+          "Thousands of desires, each worth dying for; many of my longings were fulfilled, yet they still felt too few.",
+      },
+      {
+        id: 2,
+        poet: "Allama Iqbal",
+        lines: [
+          [
+            { urdu: "ستاروں", meaning: "Stars" },
+            { urdu: "سے", meaning: "From / Beyond" },
+            { urdu: "آگے", meaning: "Ahead / Beyond" },
+            { urdu: "جہاں", meaning: "Worlds" },
+            { urdu: "اور", meaning: "More / Other" },
+            { urdu: "بھی", meaning: "Also" },
+            { urdu: "ہیں", meaning: "Exist / Are" },
+          ],
+          [
+            { urdu: "ابھی", meaning: "Still / Yet" },
+            { urdu: "عشق", meaning: "Love / Passion" },
+            { urdu: "کے", meaning: "Of" },
+            { urdu: "امتحاں", meaning: "Tests / Trials" },
+            { urdu: "اور", meaning: "More" },
+            { urdu: "بھی", meaning: "Also" },
+            { urdu: "ہیں", meaning: "Are" },
+          ],
+        ],
+        romanUrdu: [
+          "Sitaron se aage jahan aur bhi hain",
+          "Abhi ishq ke imtihan aur bhi hain",
+        ],
+        englishTranslation:
+          "Beyond the stars, there are still more worlds to discover; there are yet more trials of passion and love ahead.",
+      },
+      {
+        id: 3,
+        poet: "Faiz Ahmed Faiz",
+        lines: [
+          [
+            { urdu: "اور", meaning: "More / Other" },
+            { urdu: "بھی", meaning: "Also" },
+            { urdu: "دکھ", meaning: "Sorrows / Pains" },
+            { urdu: "ہیں", meaning: "Are" },
+            { urdu: "زمانے", meaning: "World / Era" },
+            { urdu: "میں", meaning: "In" },
+            { urdu: "محبت", meaning: "Love" },
+            { urdu: "کے", meaning: "Of" },
+            { urdu: "سوا", meaning: "Besides / Except" },
+          ],
+          [
+            { urdu: "راحتیں", meaning: "Comforts / Joys" },
+            { urdu: "اور", meaning: "Other" },
+            { urdu: "بھی", meaning: "Also" },
+            { urdu: "ہیں", meaning: "Are" },
+            { urdu: "وصل", meaning: "Union / Meeting" },
+            { urdu: "کی", meaning: "Of" },
+            { urdu: "راحت", meaning: "Comfort / Joy" },
+            { urdu: "کے", meaning: "Of" },
+            { urdu: "سوا", meaning: "Besides" },
+          ],
+        ],
+        romanUrdu: [
+          "Aur bhi dukh hain zamane mein mohabbat ke siwa",
+          "Rahatein aur bhi hain wasl ki rahat ke siwa",
+        ],
+        englishTranslation:
+          "There are other sorrows in this world beyond the pain of love; there are other joys beyond the comfort of union.",
+      },
+    ];
+
+    const container = document.getElementById("shayari-container");
+
+    shayariCollection.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "bg-white/80 backdrop-blur-md border border-sky-200/80 rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow";
+
+      const linesHTML = item.lines.map(line => `
+        <div class="flex flex-wrap gap-x-3 gap-y-2 text-xl sm:text-2xl text-slate-900 font-urdu">
+          ${line.map(w => `
+            <span class="relative group cursor-pointer px-1.5 rounded-md hover:bg-sky-100 hover:text-sky-900 transition-colors">
+              ${w.urdu}
+              <span dir="ltr" class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-sky-950 px-2.5 py-1 text-xs font-sans font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 z-10">
+                ${w.meaning}
+              </span>
+            </span>
+          `).join("")}
+        </div>
+      `).join("");
+
+      const romanHTML = item.romanUrdu.map(r => `<p>${r}</p>`).join("");
+
+      card.innerHTML = `
+        <div class="flex justify-between items-center mb-5 border-b border-sky-100 pb-3">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-600">${item.poet}</span>
+          <span class="text-xs text-slate-400">#${item.id}</span>
+        </div>
+        <div dir="rtl" class="space-y-3 mb-6 text-right">
+          ${linesHTML}
+        </div>
+        <div class="space-y-1 mb-4 text-slate-700 text-sm sm:text-base">
+          ${romanHTML}
+        </div>
+        <p class="text-xs sm:text-sm italic text-slate-500 border-t border-sky-100/80 pt-3">
+          "${item.englishTranslation}"
+        </p>
+      `;
+
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
